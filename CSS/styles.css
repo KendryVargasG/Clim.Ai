@@ -1,0 +1,328 @@
+/* ESTILOS GENERALES */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101634;
+    color: white;
+}
+
+/* ESTRUCTURA PRINCIPAL */
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* MENÚ LATERAL */
+
+.sidebar {
+    width: 250px;
+    background: linear-gradient(
+        180deg,
+        #171c45,
+        #10132e
+    );
+
+    padding: 25px 15px;
+
+    display: flex;
+    flex-direction: column;
+
+    border-right: 2px solid #8b5cf6;
+}
+
+/* LOGO */
+
+.logo {
+    font-size: 26px;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #67e8f9;
+}
+
+/* BOTONES DEL MENÚ */
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.menu button {
+    background: transparent;
+    border: none;
+    color: white;
+
+    padding: 15px;
+    border-radius: 15px;
+
+    text-align: left;
+    font-size: 17px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+/* EFECTO AL PASAR EL CURSOR */
+
+.menu button:hover {
+    background: #343b80;
+    transform: translateX(5px);
+}
+
+/* BOTÓN ACTIVO */
+
+.menu .activo {
+    background: linear-gradient(
+        90deg,
+        #0891b2,
+        #3949ab
+    );
+
+    border: 1px solid #67e8f9;
+}
+
+/* PARTE INFERIOR DEL MENÚ */
+
+.sidebar-footer {
+    margin-top: auto;
+    text-align: center;
+    color: #c4b5fd;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* CONTENIDO PRINCIPAL */
+
+.contenido {
+    flex: 1;
+    min-width: 0;
+    padding: 40px;
+
+    background: linear-gradient(
+        135deg,
+        #283593,
+        #5b4bb7,
+        #171c45
+    );
+}
+
+.contenido h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.contenido p {
+    color: #d8d4ff;
+    margin-bottom: 25px;
+}
+
+.contenido img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 700px) {
+
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .menu {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contenido {
+        padding: 25px;
+    }
+}
+
+/* BARRA SUPERIOR */
+
+.barra-superior {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+/* BUSCADOR */
+
+.buscador {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    max-width: 500px;
+
+    background: #171c45;
+    border: 2px solid #536dfe;
+    border-radius: 40px;
+
+    padding: 10px 20px;
+}
+
+/* CAMPO DE TEXTO */
+
+.buscador input {
+    flex: 1;
+    min-width: 0;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    color: white;
+    font-size: 16px;
+}
+
+.buscador input::placeholder {
+    color: #c4b5fd;
+}
+
+/* BOTÓN BUSCAR */
+
+.buscador button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 22px;
+}
+
+/* BOTÓN FAVORITOS */
+
+.boton-favorito {
+    background: #171c45;
+    border: 2px solid #536dfe;
+    border-radius: 50%;
+
+    width: 55px;
+    height: 55px;
+
+    font-size: 25px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.boton-favorito:hover {
+    background: #343b80;
+}
+
+/* PANEL PRINCIPAL DEL CLIMA */
+
+.clima-actual {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 40px;
+
+    padding: 30px;
+    margin-top: 20px;
+
+    border-radius: 25px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(111, 91, 220, 0.3),
+        rgba(25, 35, 90, 0.4)
+    );
+}
+
+/* PERSONAJE */
+
+.personaje-clima {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.personaje-clima img {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+
+    filter: drop-shadow(
+        0 10px 20px rgba(0, 0, 0, 0.3)
+    );
+}
+
+/* INFORMACIÓN */
+
+.informacion-clima {
+    flex: 1;
+    text-align: center;
+}
+
+.informacion-clima h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+/* TEMPERATURA */
+
+.temperatura-principal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+#iconoClima {
+    font-size: 65px;
+}
+
+#temperatura {
+    font-size: 75px;
+    font-weight: bold;
+    color: white;
+}
+
+/* DESCRIPCIÓN */
+
+#descripcionClima {
+    font-size: 23px;
+    color: #e0e7ff;
+    margin-top: 15px;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 800px) {
+
+    .clima-actual {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .personaje-clima img {
+        max-width: 250px;
+    }
+
+    .informacion-clima h2 {
+        font-size: 24px;
+    }
+
+    #temperatura {
+        font-size: 55px;
+    }
+
+    #iconoClima {
+        font-size: 45px;
+    }
+}
